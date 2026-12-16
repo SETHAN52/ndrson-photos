@@ -37,9 +37,11 @@ jobs:
           sparse-checkout: scripts
 
       # Secrets are passed only via env; the script prints names and ok/skip/fail only.
+      # INKBOX_API_KEY is only used for recipients marked "via": "imessage".
       - name: Send reminders
         env:
           AGENTMAIL_API_KEY: ${{ secrets.AGENTMAIL_API_KEY }}
+          INKBOX_API_KEY: ${{ secrets.INKBOX_API_KEY }}
           NDRSON_REMINDER_RECIPIENTS: ${{ secrets.NDRSON_REMINDER_RECIPIENTS }}
           GROUP: ${{ inputs.group }}
           DRY_RUN: ${{ inputs.dry_run }}
